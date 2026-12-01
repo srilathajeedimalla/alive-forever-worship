@@ -1,38 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D2238" />
-      <stop offset="52%" stop-color="#132E4A" />
-      <stop offset="100%" stop-color="#14586E" />
+    <linearGradient id="church-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14110F" />
+      <stop offset="50%" stop-color="#211A16" />
+      <stop offset="100%" stop-color="#3A1820" />
     </linearGradient>
-    <radialGradient id="glow-blue" cx="72%" cy="28%" r="48%">
-      <stop offset="0%" stop-color="#17A6A7" stop-opacity="0.34" />
-      <stop offset="55%" stop-color="#168ACB" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#132E4A" stop-opacity="0" />
+    <radialGradient id="sanctuary-gold" cx="72%" cy="24%" r="52%">
+      <stop offset="0%" stop-color="#E2B866" stop-opacity="0.32" />
+      <stop offset="48%" stop-color="#B58428" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#1B1815" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="glow-coral" cx="76%" cy="18%" r="22%">
-      <stop offset="0%" stop-color="#F05A3E" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#F05A3E" stop-opacity="0" />
+    <radialGradient id="sanctuary-burgundy" cx="25%" cy="78%" r="44%">
+      <stop offset="0%" stop-color="#6B212C" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#1B1815" stop-opacity="0" />
     </radialGradient>
   </defs>
 
-  <rect width="1600" height="900" fill="url(#bg)" />
-  <rect width="1600" height="900" fill="url(#glow-blue)" />
-  <rect width="1600" height="900" fill="url(#glow-coral)" />
+  <rect width="1600" height="900" fill="url(#church-bg)" />
+  <rect width="1600" height="900" fill="url(#sanctuary-gold)" />
+  <rect width="1600" height="900" fill="url(#sanctuary-burgundy)" />
 
-  <!-- Subtle sanctuary arches and light geometry -->
-  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5">
-    <path d="M 960 900 L 960 360 A 220 220 0 0 1 1400 360 L 1400 900" />
-    <path d="M 1030 900 L 1030 390 A 150 150 0 0 1 1330 390 L 1330 900" />
-    <path d="M 1100 900 L 1100 420 A 80 80 0 0 1 1260 420 L 1260 900" />
-    <circle cx="1180" cy="310" r="340" stroke-opacity="0.06" />
-    <circle cx="1180" cy="310" r="460" stroke-opacity="0.04" />
+  <!-- Warm cathedral arch geometry and light rays -->
+  <g fill="none" stroke="#E2B866" stroke-opacity="0.14" stroke-width="1.5">
+    <path d="M 940 900 L 940 350 A 230 230 0 0 1 1400 350 L 1400 900" />
+    <path d="M 1015 900 L 1015 385 A 155 155 0 0 1 1325 385 L 1325 900" />
+    <path d="M 1090 900 L 1090 420 A 80 80 0 0 1 1250 420 L 1250 900" />
+    <circle cx="1170" cy="300" r="320" stroke-opacity="0.09" />
+    <circle cx="1170" cy="300" r="450" stroke-opacity="0.06" />
   </g>
 
-  <!-- Soft horizon wave -->
   <path
-    d="M 0 760 C 380 690, 740 830, 1180 740 C 1380 700, 1510 715, 1600 735 L 1600 900 L 0 900 Z"
-    fill="#0A1B2E"
-    opacity="0.5"
+    d="M 0 775 C 380 710, 760 835, 1200 750 C 1390 715, 1510 730, 1600 745 L 1600 900 L 0 900 Z"
+    fill="#120F0D"
+    opacity="0.55"
   />
 </svg>
