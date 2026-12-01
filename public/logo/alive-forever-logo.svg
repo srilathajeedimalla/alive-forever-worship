@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="af-logo-title">
+  <title id="af-logo-title">Alive Forever Worship Center Logo</title>
+  <defs>
+    <linearGradient id="af-wing-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17A6A7" />
+      <stop offset="55%" stop-color="#168ACB" />
+      <stop offset="100%" stop-color="#132E4A" />
+    </linearGradient>
+    <linearGradient id="af-flame" x1="0%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#D94228" />
+      <stop offset="65%" stop-color="#F05A3E" />
+      <stop offset="100%" stop-color="#FF8A65" />
+    </linearGradient>
+    <path id="af-text-arc" d="M 46,160 A 84,84 0 1,1 132,36" />
+  </defs>
+
+  <!-- Outer soft slate ring -->
+  <path
+    d="M 118 46 A 76 76 0 1 1 56 164"
+    fill="none"
+    stroke="#5F676E"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    opacity="0.72"
+  />
+
+  <!-- Curved brand text matching client logo reference -->
+  <text
+    fill="#263238"
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="16"
+    font-weight="600"
+    letter-spacing="4.2"
+  >
+    <textPath href="#af-text-arc" startOffset="6%">ALIVE FOREVER</textPath>
+  </text>
+
+  <!-- Flame crest at top -->
+  <path
+    d="M 145 20 C 139 36, 134 50, 144 63 C 149 69, 159 68, 163 60 C 169 47, 154 33, 145 20 Z"
+    fill="url(#af-flame)"
+  />
+
+  <!-- Dove / wing blue-teal swept emblem -->
+  <path
+    d="M 134 67 C 166 55, 198 78, 198 118 C 198 158, 164 188, 122 188 C 146 177, 163 153, 160 124 C 158 103, 144 89, 128 84 C 118 81, 114 91, 108 97 C 109 80, 119 72, 134 67 Z"
+    fill="url(#af-wing-blue)"
+  />
+
+  <!-- Secondary teal inner wing curve -->
+  <path
+    d="M 131 92 C 147 96, 158 112, 157 132 C 155 153, 140 171, 119 180 C 134 166, 141 147, 137 128 C 134 114, 126 105, 116 102 C 121 95, 126 91, 131 92 Z"
+    fill="#17A6A7"
+    opacity="0.88"
+  />
+
+  <!-- Inner charcoal-slate double circle -->
+  <circle cx="110" cy="144" r="37" fill="#6E757C" />
+  <circle cx="110" cy="144" r="32" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.9" />
+  <circle cx="110" cy="144" r="24" fill="#5A6168" />
+</svg>
