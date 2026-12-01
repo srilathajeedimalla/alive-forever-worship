@@ -1,29 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #263238;
-  --surface-tint: #f1f6f9;
-  --navy: #132e4a;
-  --navy-deep: #0b1d30;
-  --logo-blue: #168acb;
-  --logo-blue-accessible: #0e6ca3;
-  --logo-teal: #17a6a7;
-  --flame-coral: #f05a3e;
-  --border-subtle: #d6e3ec;
+  --background: #faf7f2;
+  --foreground: #231f1c;
+  --surface-linen: #f3ede2;
+  --surface-card: #ffffff;
+  --espresso: #1b1815;
+  --walnut: #2a241f;
+  --gold: #b58428;
+  --gold-accessible: #8a6216;
+  --gold-light: #e2b866;
+  --burgundy: #6b212c;
+  --burgundy-dark: #521821;
+  --border-warm: #e4dbcd;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-surface-tint: var(--surface-tint);
-  --color-navy: var(--navy);
-  --color-navy-deep: var(--navy-deep);
-  --color-logo-blue: var(--logo-blue);
-  --color-logo-blue-accessible: var(--logo-blue-accessible);
-  --color-logo-teal: var(--logo-teal);
-  --color-flame-coral: var(--flame-coral);
-  --color-border-subtle: var(--border-subtle);
+  --color-linen: var(--surface-linen);
+  --color-surface-card: var(--surface-card);
+  --color-espresso: var(--espresso);
+  --color-walnut: var(--walnut);
+  --color-gold: var(--gold);
+  --color-gold-accessible: var(--gold-accessible);
+  --color-gold-light: var(--gold-light);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-dark: var(--burgundy-dark);
+  --color-border-warm: var(--border-warm);
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -40,15 +44,58 @@ body {
   line-height: 1.65;
 }
 
-/* Accessible keyboard focus indicator across light and dark surfaces */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--logo-blue);
+  outline: 2px solid var(--gold);
   outline-offset: 2px;
+}
+
+@keyframes gentle-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+}
+
+@keyframes fade-up-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-gentle-drift {
+  animation: gentle-drift 14s ease-in-out infinite;
+}
+
+.animate-hero-enter {
+  animation: fade-up-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-enter-delay-1 {
+  animation: fade-up-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-hero-enter-delay-2 {
+  animation: fade-up-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-gentle-drift,
+  .animate-hero-enter,
+  .animate-hero-enter-delay-1,
+  .animate-hero-enter-delay-2 {
+    animation: none !important;
   }
 
   *,

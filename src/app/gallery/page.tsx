@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageBanner from "@/src/components/PageBanner";
+import Reveal from "@/src/components/Reveal";
 import SectionHeading from "@/src/components/SectionHeading";
-import ConfirmationNotice from "@/src/components/ConfirmationNotice";
-import { ArrowRightIcon, PlayIcon } from "@/src/components/Icons";
+import VideoCard from "@/src/components/VideoCard";
+import { ArrowRightIcon } from "@/src/components/Icons";
 import { FEATURED_VIDEO } from "@/src/lib/church-data";
 
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Approved photography and worship video highlights from Alive Forever Worship Center in Vijayawada.",
+    "Worship video highlights and upcoming approved congregation photography from Alive Forever Worship Center in Vijayawada.",
 };
 
-const GALLERY_SLOTS = [
+const GALLERY_THEMES = [
   {
-    label: "Sanctuary & Worship Gathering",
-    note: "Reserved for church-approved photography",
+    title: "Sunday Worship",
+    subtitle: "Congregational praise & sanctuary moments",
   },
   {
-    label: "Fellowship & Community",
-    note: "Reserved for church-approved photography",
+    title: "Prayer & Fellowship",
+    subtitle: "Church family gathering in Christurajupuram",
   },
   {
-    label: "Special Services & Prayer",
-    note: "Reserved for church-approved photography",
+    title: "Special Services",
+    subtitle: "Seasonal celebrations & community outreach",
   },
 ] as const;
 
@@ -32,75 +33,48 @@ export default function GalleryPage() {
     <>
       <PageBanner
         eyebrow="Gallery"
-        title="Church Photography & Video Highlights"
-        description="A calm, dedicated space for approved congregation photography and worship highlights shared with church permission."
+        title="Moments From Church Life"
+        description="Watch our worship highlight video and explore spaces prepared for church-approved photography."
       />
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading
-              eyebrow="Visual Highlights"
-              title="Approved Gallery Collection"
-              description="High-resolution photos from church gatherings will be added here once supplied and cleared for publication."
-            />
-            <Link
-              href="/sermons"
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg bg-logo-blue-accessible px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy md:self-auto"
-            >
-              <PlayIcon className="h-4 w-4" />
-              Watch Featured Video
-            </Link>
-          </div>
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+            <Reveal direction="left" className="lg:col-span-7">
+              <VideoCard video={FEATURED_VIDEO} featured />
+            </Reveal>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {GALLERY_SLOTS.map((slot) => (
-              <div
-                key={slot.label}
-                className="flex aspect-[4/3] flex-col items-center justify-center rounded-2xl border border-dashed border-border-subtle bg-surface-tint p-6 text-center"
-              >
-                <p className="font-serif text-lg font-bold text-navy">
-                  {slot.label}
-                </p>
-                <p className="mt-2 text-xs font-medium text-foreground/75">
-                  {slot.note}
-                </p>
-              </div>
-            ))}
-          </div>
+            <Reveal direction="right" delayMs={100} className="space-y-5 lg:col-span-5">
+              <SectionHeading
+                eyebrow="Photo Albums"
+                title="Approved Church Photography"
+                description="Photography from church services and community events will be published here once approved and shared by Alive Forever Worship Center."
+              />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <ConfirmationNotice
-              title="Image Permissions & Licensing"
-              description="In accordance with church media guidelines, only church-owned or properly licensed photographs with permission are displayed in the gallery."
-            />
-
-            <div className="flex flex-col justify-between rounded-xl border border-border-subtle bg-white p-5">
-              <div>
-                <p className="text-sm font-semibold text-navy">
-                  Video Highlight Available Now
-                </p>
-                <p className="mt-1 text-sm text-foreground/85">
-                  Watch the client-supplied worship service recording on our{" "}
-                  <Link
-                    href="/sermons"
-                    className="font-semibold text-logo-blue-accessible underline underline-offset-4 hover:text-navy"
+              <div className="space-y-3">
+                {GALLERY_THEMES.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl border border-border-warm bg-linen px-5 py-4 transition-colors hover:border-gold"
                   >
-                    Sermons & Media
-                  </Link>{" "}
-                  page or open it directly on YouTube.
-                </p>
+                    <p className="font-serif text-lg font-bold text-espresso">
+                      {item.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-foreground/75">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                ))}
               </div>
-              <a
-                href={FEATURED_VIDEO.watchUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-logo-blue-accessible hover:text-navy"
+
+              <Link
+                href="/sermons"
+                className="inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-burgundy"
               >
-                Open Worship Video on YouTube
+                Explore All Media
                 <ArrowRightIcon className="h-4 w-4" />
-              </a>
-            </div>
+              </Link>
+            </Reveal>
           </div>
         </div>
       </section>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageBanner from "@/src/components/PageBanner";
+import Reveal from "@/src/components/Reveal";
 import SectionHeading from "@/src/components/SectionHeading";
-import ConfirmationNotice from "@/src/components/ConfirmationNotice";
 import {
   ArrowRightIcon,
   ClockIcon,
@@ -15,24 +15,27 @@ import { CHURCH_INFO } from "@/src/lib/church-data";
 export const metadata: Metadata = {
   title: "Worship Services",
   description:
-    "Worship service information, public listing hours, visitor guidance, and directions to Alive Forever Worship Center in Christurajupuram, Vijayawada.",
+    "Worship services, listed weekly hours, directions to Yah Elegance in Christurajupuram, and first-time visitor guidance.",
 };
 
-const VISITOR_GUIDE = [
+const VISITOR_STEPS = [
   {
-    title: "Location Access",
+    step: "01",
+    title: "Confirm Timing",
     description:
-      "The church meets on the First Floor of Yah Elegance, Door No. 53-4-46/1, directly opposite RP Towers in Christurajupuram.",
+      "Call +91 81068 04500 ahead of your visit to confirm exact Sunday and midweek worship start times.",
   },
   {
-    title: "Confirming Gathering Times",
+    step: "02",
+    title: "Arrive at Yah Elegance",
     description:
-      "Because exact Sunday worship and midweek prayer start times are awaiting final church confirmation, we recommend calling ahead before visiting.",
+      "Find us on the First Floor of Yah Elegance, Door No. 53-4-46/1, directly opposite RP Towers in Christurajupuram.",
   },
   {
-    title: "Welcoming Atmosphere",
+    step: "03",
+    title: "Worship in Peace",
     description:
-      "Public reviews describe the congregation setting as peaceful and welcoming for first-time guests and local families.",
+      "Settle into a calm, welcoming sanctuary atmosphere with local families and fellow believers in Vijayawada.",
   },
 ] as const;
 
@@ -40,134 +43,123 @@ export default function WorshipServicesPage() {
   return (
     <>
       <PageBanner
-        eyebrow="Gather With Us"
-        title="Worship Services & Visiting Information"
-        description="Find our location in Christurajupuram, Vijayawada, review listed opening hours, and confirm service timings directly before attending."
+        eyebrow="Worship & Gatherings"
+        title="Worship Services & Directions"
+        description="Everything you need to visit Alive Forever Worship Center in Christurajupuram, Vijayawada."
       />
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-6">
+            <Reveal direction="left" className="lg:col-span-6">
               <SectionHeading
-                eyebrow="Schedule"
-                title="Listed Hours"
-                description="Public listing hours for Alive Forever Church / Alive Forever Worship Center are shown below while confirmed Sunday and midweek service timings are finalized."
+                eyebrow="Weekly Schedule"
+                title="Listed Church Hours"
+                description={CHURCH_INFO.listingNotes.hoursNote}
               />
 
-              <div className="rounded-2xl border border-border-subtle bg-surface-tint p-6">
-                <div className="flex items-center gap-2.5 text-navy">
-                  <ClockIcon className="h-5 w-5 text-logo-teal" />
-                  <h3 className="font-serif text-lg font-bold">
-                    Weekly Listing Hours
+              <div className="mt-7 rounded-3xl border border-border-warm bg-white p-6 shadow-xs sm:p-8">
+                <div className="flex items-center gap-2.5 text-espresso">
+                  <ClockIcon className="h-5 w-5 text-gold-accessible" />
+                  <h3 className="font-serif text-xl font-bold">
+                    Public Listing Hours
                   </h3>
                 </div>
-                <dl className="mt-4 divide-y divide-border-subtle text-sm">
+                <dl className="mt-5 divide-y divide-border-warm text-sm">
                   {CHURCH_INFO.publicListingHours.map((entry) => (
                     <div
                       key={entry.days}
-                      className="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-center"
                     >
-                      <dt className="font-medium text-navy">{entry.days}</dt>
-                      <dd className="font-semibold text-logo-blue-accessible">
+                      <dt className="font-medium text-espresso">{entry.days}</dt>
+                      <dd className="font-semibold text-burgundy">
                         {entry.hours}
                       </dd>
                     </div>
                   ))}
                 </dl>
               </div>
+            </Reveal>
 
-              <ConfirmationNotice
-                title="Verify Service Start Times"
-                description={CHURCH_INFO.listingNotes.hoursNote}
-              />
-            </div>
-
-            <div className="space-y-6 lg:col-span-6">
+            <Reveal direction="right" delayMs={100} className="lg:col-span-6">
               <SectionHeading
                 eyebrow="Directions"
-                title="Finding Yah Elegance, Christurajupuram"
+                title="Christurajupuram, Vijayawada"
+                description={CHURCH_INFO.listingNotes.addressNote}
               />
 
-              <div className="rounded-2xl border border-border-subtle bg-white p-6 shadow-xs sm:p-7">
+              <div className="mt-7 rounded-3xl border border-border-warm bg-linen p-6 sm:p-8">
                 <div className="space-y-4 text-sm text-foreground/85">
                   <div className="flex items-start gap-3">
-                    <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-logo-blue-accessible" />
-                    <div>
-                      <p className="font-semibold text-navy">Church Address</p>
-                      <address className="mt-1 not-italic leading-relaxed">
-                        {CHURCH_INFO.addressLines.map((line) => (
-                          <span key={line} className="block">
-                            {line}
-                          </span>
-                        ))}
-                      </address>
-                    </div>
+                    <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" />
+                    <address className="not-italic leading-relaxed">
+                      {CHURCH_INFO.addressLines.map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </address>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-logo-blue-accessible" />
-                    <div>
-                      <p className="font-semibold text-navy">Listed Phone</p>
-                      <a
-                        href={CHURCH_INFO.phoneHref}
-                        className="mt-0.5 inline-block font-medium text-logo-blue-accessible hover:text-navy"
-                      >
-                        {CHURCH_INFO.phoneDisplay}
-                      </a>
-                    </div>
+                  <div className="flex items-center gap-3">
+                    <PhoneIcon className="h-5 w-5 shrink-0 text-burgundy" />
+                    <a
+                      href={CHURCH_INFO.phoneHref}
+                      className="font-semibold text-burgundy hover:text-espresso"
+                    >
+                      {CHURCH_INFO.phoneDisplay}
+                    </a>
                   </div>
                 </div>
 
-                <p className="mt-5 text-xs leading-relaxed text-foreground/75">
-                  {CHURCH_INFO.listingNotes.addressNote}
-                </p>
-
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <a
                     href={CHURCH_INFO.mapsSearchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-logo-blue-accessible px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-burgundy px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-burgundy-dark"
                   >
                     Search on Google Maps
                     <ExternalLinkIcon className="h-4 w-4" />
                   </a>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/25 px-5 py-3 text-sm font-semibold text-navy transition-colors hover:bg-surface-tint"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-border-warm bg-white px-6 py-3 text-sm font-semibold text-espresso transition-colors hover:bg-background"
                   >
                     Plan Your Visit
                     <ArrowRightIcon className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-border-subtle bg-surface-tint py-16 sm:py-20">
+      <section className="border-t border-border-warm bg-linen py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="First-Time Visitors"
-            title="What to Expect"
-            description="Practical guidance for guests visiting Alive Forever Worship Center for the first time."
+            align="center"
+            eyebrow="First Visit"
+            title="Your Visit Step by Step"
+            description="A simple path for guests attending Alive Forever Worship Center for the first time."
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {VISITOR_GUIDE.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-border-subtle bg-white p-6"
-              >
-                <h3 className="font-serif text-lg font-bold text-navy">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-foreground/85">
-                  {item.description}
-                </p>
-              </div>
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {VISITOR_STEPS.map((item, idx) => (
+              <Reveal key={item.step} delayMs={idx * 90}>
+                <div className="h-full rounded-3xl border border-border-warm bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold">
+                  <span className="font-serif text-3xl font-bold text-gold/85">
+                    {item.step}
+                  </span>
+                  <h3 className="mt-4 font-serif text-xl font-bold text-espresso">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-foreground/80">
+                    {item.description}
+                  </p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

@@ -31,15 +31,11 @@ export default function ContactForm() {
 
   function validate(): FormErrors {
     const nextErrors: FormErrors = {};
-    if (!name.trim()) {
-      nextErrors.name = "Please enter your name.";
-    }
+    if (!name.trim()) nextErrors.name = "Please enter your name.";
     if (!contact.trim()) {
       nextErrors.contact = "Please enter a phone number or email address.";
     }
-    if (!message.trim()) {
-      nextErrors.message = "Please enter a short message or question.";
-    }
+    if (!message.trim()) nextErrors.message = "Please enter a message.";
     return nextErrors;
   }
 
@@ -47,10 +43,7 @@ export default function ContactForm() {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
-
-    if (Object.keys(nextErrors).length > 0) {
-      return;
-    }
+    if (Object.keys(nextErrors).length > 0) return;
 
     setSubmittedSummary({
       name: name.trim(),
@@ -66,28 +59,27 @@ export default function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-logo-teal/40 bg-surface-tint p-6 sm:p-8"
+        className="animate-hero-enter rounded-3xl border border-gold/40 bg-linen p-6 sm:p-8"
       >
-        <div className="flex items-start gap-3">
-          <CheckCircleIcon className="mt-0.5 h-6 w-6 shrink-0 text-logo-teal" />
+        <div className="flex items-start gap-3.5">
+          <CheckCircleIcon className="mt-0.5 h-6 w-6 shrink-0 text-burgundy" />
           <div>
-            <h3 className="font-serif text-xl font-bold text-navy">
-              Enquiry Prepared, {submittedSummary.name}
+            <h3 className="font-serif text-xl font-bold text-espresso">
+              Thank You, {submittedSummary.name}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-foreground/85">
-              Thank you for reaching out regarding{" "}
-              <span className="font-semibold text-navy">
+              Your{" "}
+              <span className="font-semibold text-espresso">
                 {submittedSummary.topic}
               </span>{" "}
-              ({submittedSummary.contact}). Direct email delivery will be
-              connected once the church confirms its official recipient email
-              address.
+              note ({submittedSummary.contact}) is ready. Online email delivery
+              will activate once the church connects its official inbox.
             </p>
             <p className="mt-3 text-sm text-foreground/85">
-              For immediate assistance, please call{" "}
+              Need an immediate answer? Call{" "}
               <a
                 href={CHURCH_INFO.phoneHref}
-                className="inline-flex items-center gap-1 font-semibold text-logo-blue-accessible underline underline-offset-4 hover:text-navy"
+                className="inline-flex items-center gap-1 font-semibold text-burgundy underline underline-offset-4 hover:text-gold-accessible"
               >
                 <PhoneIcon className="h-3.5 w-3.5" />
                 {CHURCH_INFO.phoneDisplay}
@@ -97,9 +89,9 @@ export default function ContactForm() {
             <button
               type="button"
               onClick={() => setSubmittedSummary(null)}
-              className="mt-5 rounded-lg border border-navy/25 bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
+              className="mt-5 rounded-full border border-border-warm bg-white px-5 py-2 text-sm font-semibold text-espresso transition-colors hover:bg-espresso hover:text-white"
             >
-              Send Another Enquiry
+              Send Another Note
             </button>
           </div>
         </div>
@@ -110,9 +102,35 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <div>
+        <span className="block text-sm font-semibold text-espresso">
+          Topic
+        </span>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {INQUIRY_TOPICS.map((option) => {
+            const active = topic === option;
+            return (
+              <button
+                key={option}
+                type="button"
+                onClick={() => setTopic(option)}
+                aria-pressed={active}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
+                  active
+                    ? "bg-burgundy text-white shadow-xs"
+                    : "border border-border-warm bg-linen text-espresso hover:bg-border-warm/50"
+                }`}
+              >
+                {option}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div>
         <label
           htmlFor="visitor-name"
-          className="block text-sm font-semibold text-navy"
+          className="block text-sm font-semibold text-espresso"
         >
           Your Name
         </label>
@@ -126,10 +144,10 @@ export default function ContactForm() {
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "visitor-name-error" : undefined}
           placeholder="e.g., Samuel Raj"
-          className="mt-1.5 w-full rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-foreground/45 focus:border-logo-blue focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-border-warm bg-white px-4 py-3 text-sm text-foreground placeholder:text-foreground/45 transition-colors focus:border-gold focus:outline-none"
         />
         {errors.name && (
-          <p id="visitor-name-error" className="mt-1.5 text-xs font-medium text-red-700">
+          <p id="visitor-name-error" className="mt-1.5 text-xs font-medium text-burgundy">
             {errors.name}
           </p>
         )}
@@ -138,7 +156,7 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="visitor-contact"
-          className="block text-sm font-semibold text-navy"
+          className="block text-sm font-semibold text-espresso"
         >
           Phone Number or Email
         </label>
@@ -153,12 +171,12 @@ export default function ContactForm() {
             errors.contact ? "visitor-contact-error" : undefined
           }
           placeholder="+91 ... or name@example.com"
-          className="mt-1.5 w-full rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-foreground/45 focus:border-logo-blue focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-border-warm bg-white px-4 py-3 text-sm text-foreground placeholder:text-foreground/45 transition-colors focus:border-gold focus:outline-none"
         />
         {errors.contact && (
           <p
             id="visitor-contact-error"
-            className="mt-1.5 text-xs font-medium text-red-700"
+            className="mt-1.5 text-xs font-medium text-burgundy"
           >
             {errors.contact}
           </p>
@@ -167,30 +185,8 @@ export default function ContactForm() {
 
       <div>
         <label
-          htmlFor="visitor-topic"
-          className="block text-sm font-semibold text-navy"
-        >
-          How Can We Help?
-        </label>
-        <select
-          id="visitor-topic"
-          name="topic"
-          value={topic}
-          onChange={(e) => setTopic(e.target.value)}
-          className="mt-1.5 w-full rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground focus:border-logo-blue focus:outline-none"
-        >
-          {INQUIRY_TOPICS.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label
           htmlFor="visitor-message"
-          className="block text-sm font-semibold text-navy"
+          className="block text-sm font-semibold text-espresso"
         >
           Message
         </label>
@@ -204,13 +200,13 @@ export default function ContactForm() {
           aria-describedby={
             errors.message ? "visitor-message-error" : undefined
           }
-          placeholder="Let us know when you plan to visit or any questions you have."
-          className="mt-1.5 w-full rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-foreground/45 focus:border-logo-blue focus:outline-none"
+          placeholder="Share when you plan to visit, a prayer request, or any question."
+          className="mt-1.5 w-full rounded-xl border border-border-warm bg-white px-4 py-3 text-sm text-foreground placeholder:text-foreground/45 transition-colors focus:border-gold focus:outline-none"
         />
         {errors.message && (
           <p
             id="visitor-message-error"
-            className="mt-1.5 text-xs font-medium text-red-700"
+            className="mt-1.5 text-xs font-medium text-burgundy"
           >
             {errors.message}
           </p>
@@ -219,9 +215,9 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center rounded-lg bg-logo-blue-accessible px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy sm:w-auto"
+        className="inline-flex w-full items-center justify-center rounded-full bg-burgundy px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-burgundy-dark sm:w-auto"
       >
-        Submit Enquiry
+        Send Message
       </button>
     </form>
   );

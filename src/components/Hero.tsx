@@ -1,109 +1,92 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CHURCH_INFO } from "@/src/lib/church-data";
-import { ArrowRightIcon, ClockIcon, MapPinIcon, PlayIcon } from "./Icons";
+import { ArrowRightIcon, ClockIcon, MapPinIcon, PhoneIcon, PlayIcon } from "./Icons";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
-      <Image
-        src="/images/hero-sanctuary.svg"
-        alt=""
-        fill
-        priority
-        className="object-cover"
-      />
+    <section className="relative overflow-hidden bg-espresso text-white">
+      <div className="animate-gentle-drift absolute inset-0">
+        <Image
+          src="/images/hero-sanctuary.svg"
+          alt=""
+          fill
+          priority
+          className="object-cover"
+        />
+      </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-navy-deep/90 via-navy/80 to-navy/65"
+        className="absolute inset-0 bg-gradient-to-b from-espresso/70 via-espresso/60 to-espresso/95"
       />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-24">
-        <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-teal-200 backdrop-blur-xs">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-flame-coral"
-            />
-            Christurajupuram · Vijayawada, Andhra Pradesh
+      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:px-8 lg:pt-28">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="animate-hero-enter inline-flex items-center gap-2.5 rounded-full border border-gold/35 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-light backdrop-blur-xs">
+            <span>Christurajupuram · Vijayawada</span>
           </div>
 
-          <h1 className="mt-5 font-serif text-3xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.12]">
-            Welcome to {CHURCH_INFO.name}
+          <h1 className="animate-hero-enter-delay-1 mt-6 font-serif text-4xl font-bold tracking-tight text-white sm:text-6xl lg:leading-[1.1]">
+            A Sanctuary of Worship, Prayer & Living Hope
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            A peaceful, welcoming Christian congregation in the heart of
-            Christurajupuram, Vijayawada. Join us in worship, explore our
-            worship media, or plan your first visit with us.
+          <p className="animate-hero-enter-delay-2 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-stone-200 sm:text-lg">
+            Welcome to {CHURCH_INFO.name}. Gather with a peaceful local
+            congregation in Vijayawada, experience worship together, and plan
+            your first visit.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div className="animate-hero-enter-delay-2 mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-logo-blue-accessible px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-logo-blue"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-burgundy px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-burgundy-dark sm:w-auto"
             >
               Plan Your Visit
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <Link
               href="/sermons"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/50 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
             >
-              <PlayIcon className="h-4 w-4 text-teal-300" />
+              <PlayIcon className="h-4 w-4 text-gold-light" />
               Watch Worship Video
             </Link>
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <div className="rounded-2xl border border-white/15 bg-white/95 p-6 text-foreground shadow-xl sm:p-7">
-            <div className="flex items-center gap-4 border-b border-border-subtle pb-5">
-              <Image
-                src="/logo/alive-forever-logo.svg"
-                alt={`${CHURCH_INFO.name} emblem`}
-                width={68}
-                height={68}
-                className="h-16 w-16 shrink-0"
-              />
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-logo-blue-accessible">
-                  Visitor Snapshot
-                </p>
-                <p className="mt-0.5 font-serif text-lg font-bold text-navy">
-                  {CHURCH_INFO.name}
-                </p>
-              </div>
+        {/* Floating Visitor Bar */}
+        <div className="animate-hero-enter-delay-2 mt-14 grid grid-cols-1 gap-4 rounded-3xl border border-white/15 bg-walnut/85 p-5 backdrop-blur-md sm:p-6 md:grid-cols-3">
+          <div className="flex items-start gap-3">
+            <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold-light" />
+            <div className="text-sm">
+              <p className="font-semibold text-white">Location</p>
+              <p className="mt-0.5 text-stone-300">
+                First Floor, Yah Elegance, opposite RP Towers, Christurajupuram
+              </p>
             </div>
+          </div>
 
-            <dl className="mt-5 space-y-4 text-sm">
-              <div className="flex items-start gap-3">
-                <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-logo-blue-accessible" />
-                <div>
-                  <dt className="font-semibold text-navy">Location</dt>
-                  <dd className="mt-0.5 text-foreground/85">
-                    First Floor, Yah Elegance, Door No. 53-4-46/1, opposite RP
-                    Towers, Christurajupuram, Vijayawada 520008
-                  </dd>
-                </div>
-              </div>
+          <div className="flex items-start gap-3 border-t border-white/10 pt-4 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+            <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold-light" />
+            <div className="text-sm">
+              <p className="font-semibold text-white">Listed Hours</p>
+              <p className="mt-0.5 text-stone-300">
+                Mon–Sun: 08:00–20:00 · Wed until 22:00
+              </p>
+            </div>
+          </div>
 
-              <div className="flex items-start gap-3">
-                <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-logo-teal" />
-                <div>
-                  <dt className="font-semibold text-navy">
-                    Public Listing Hours
-                  </dt>
-                  <dd className="mt-0.5 text-foreground/85">
-                    Mon, Tue, Thu–Sun: 08:00–20:00 · Wed: 08:00–22:00
-                  </dd>
-                  <dd className="mt-1 text-xs text-foreground/70">
-                    Please call {CHURCH_INFO.phoneDisplay} to confirm exact
-                    service timings.
-                  </dd>
-                </div>
-              </div>
-            </dl>
+          <div className="flex items-start gap-3 border-t border-white/10 pt-4 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+            <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold-light" />
+            <div className="text-sm">
+              <p className="font-semibold text-white">Confirm Service Times</p>
+              <a
+                href={CHURCH_INFO.phoneHref}
+                className="mt-0.5 inline-block font-semibold text-gold-light hover:text-white"
+              >
+                {CHURCH_INFO.phoneDisplay}
+              </a>
+            </div>
           </div>
         </div>
       </div>

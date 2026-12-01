@@ -1,90 +1,58 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageBanner from "@/src/components/PageBanner";
-import SectionHeading from "@/src/components/SectionHeading";
-import ConfirmationNotice from "@/src/components/ConfirmationNotice";
+import Reveal from "@/src/components/Reveal";
 import { ArrowRightIcon, CalendarIcon, PhoneIcon } from "@/src/components/Icons";
 import { CHURCH_INFO } from "@/src/lib/church-data";
 
 export const metadata: Metadata = {
   title: "Events & Announcements",
   description:
-    "Upcoming church programmes, special services, and community notices for Alive Forever Worship Center in Vijayawada.",
+    "Stay informed about special services, seasonal gatherings, and church notices at Alive Forever Worship Center in Vijayawada.",
 };
 
 export default function EventsPage() {
   return (
     <>
       <PageBanner
-        eyebrow="Events & Announcements"
-        title="Upcoming Programmes & Notices"
-        description="Special worship gatherings, seasonal services, and church notices with confirmed dates and contact details."
+        eyebrow="Church Calendar"
+        title="Events & Announcements"
+        description="Upcoming special services, prayer gatherings, and community notices from Alive Forever Worship Center."
       />
 
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <SectionHeading
-                eyebrow="Calendar"
-                title="Current Announcements"
-              />
-
-              <div
-                role="status"
-                className="mt-6 rounded-2xl border border-dashed border-border-subtle bg-surface-tint p-8 text-center sm:p-10"
-              >
-                <CalendarIcon className="mx-auto h-10 w-10 text-logo-blue-accessible" />
-                <h3 className="mt-4 font-serif text-xl font-bold text-navy">
-                  Upcoming Event Dates Awaiting Confirmation
-                </h3>
-                <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-foreground/85">
-                  No special event dates have been published yet. Once church
-                  leadership confirms upcoming programmes, dates, and
-                  registration details, they will appear here.
-                </p>
-                <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-logo-blue-accessible px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy"
-                  >
-                    Ask About Upcoming Events
-                    <ArrowRightIcon className="h-4 w-4" />
-                  </Link>
-                  <a
-                    href={CHURCH_INFO.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/25 bg-white px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-surface-tint"
-                  >
-                    <PhoneIcon className="h-4 w-4" />
-                    Call {CHURCH_INFO.phoneDisplay}
-                  </a>
-                </div>
+      <section className="bg-background py-16 sm:py-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Reveal direction="scale">
+            <div className="rounded-3xl border border-border-warm bg-white p-8 text-center shadow-sm sm:p-12">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-linen text-burgundy">
+                <CalendarIcon className="h-7 w-7" />
+              </div>
+              <h2 className="mt-5 font-serif text-2xl font-bold text-espresso sm:text-3xl">
+                Upcoming Programme Dates Coming Soon
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-foreground/85 sm:text-base">
+                Confirmed dates for upcoming special services and community
+                gatherings are shared directly by church leadership. Reach out
+                by phone or our visit form for this week&apos;s schedule.
+              </p>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-burgundy px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-burgundy-dark"
+                >
+                  Ask About Upcoming Events
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+                <a
+                  href={CHURCH_INFO.phoneHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border-warm bg-linen px-6 py-3 text-sm font-semibold text-espresso transition-colors hover:bg-border-warm/50"
+                >
+                  <PhoneIcon className="h-4 w-4 text-burgundy" />
+                  Call {CHURCH_INFO.phoneDisplay}
+                </a>
               </div>
             </div>
-
-            <div className="space-y-6 lg:col-span-5">
-              <ConfirmationNotice
-                title="Verified Schedule Policy"
-                description="To prevent visitors from seeing outdated or unverified event times, announcements are published only after confirmation from Alive Forever Worship Center."
-              />
-
-              <div className="rounded-2xl border border-border-subtle bg-white p-6">
-                <h3 className="font-serif text-lg font-bold text-navy">
-                  Regular Listed Hours
-                </h3>
-                <p className="mt-2 text-sm text-foreground/85">
-                  View our public listing hours and location details on the{" "}
-                  <Link
-                    href="/worship-services"
-                    className="font-semibold text-logo-blue-accessible underline underline-offset-4 hover:text-navy"
-                  >
-                    Worship Services
-                  </Link>{" "}
-                  page.
-                </p>
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

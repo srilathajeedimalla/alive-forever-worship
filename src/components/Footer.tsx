@@ -5,12 +5,12 @@ import { ClockIcon, MapPinIcon, PhoneIcon } from "./Icons";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-navy bg-navy text-slate-200">
+    <footer className="border-t border-walnut bg-espresso text-stone-200">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-white p-1.5 shadow-xs">
+              <div className="rounded-full bg-background p-1.5 shadow-xs">
                 <Image
                   src="/logo/alive-forever-logo.svg"
                   alt={`${CHURCH_INFO.name} logo`}
@@ -20,30 +20,30 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <p className="text-base font-bold text-white">
+                <p className="font-serif text-base font-bold text-white">
                   {CHURCH_INFO.name}
                 </p>
-                <p className="text-xs text-teal-300">
+                <p className="text-xs font-medium text-gold-light">
                   {CHURCH_INFO.city}, {CHURCH_INFO.state}
                 </p>
               </div>
             </div>
-            <p className="text-sm leading-relaxed text-slate-300">
-              A local Christian congregation in Christurajupuram, Vijayawada.
-              Welcoming visitors for worship, fellowship, and prayer.
+            <p className="text-sm leading-relaxed text-stone-300">
+              A peaceful, welcoming Christian church in Christurajupuram,
+              Vijayawada — gathering in worship, prayer, and community.
             </p>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-teal-300">
-              Explore
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-light">
+              Navigation
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-200 transition-colors hover:text-sky-300"
+                    className="text-stone-200 transition-colors hover:text-gold-light"
                   >
                     {item.label}
                   </Link>
@@ -53,19 +53,19 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-teal-300">
-              Location & Contact
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-light">
+              Visit & Phone
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-200">
+            <ul className="mt-4 space-y-3 text-sm text-stone-200">
               <li className="flex items-start gap-2.5">
-                <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
+                <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
                 <span>{CHURCH_INFO.fullAddress}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <PhoneIcon className="h-4 w-4 shrink-0 text-sky-300" />
+                <PhoneIcon className="h-4 w-4 shrink-0 text-gold-light" />
                 <a
                   href={CHURCH_INFO.phoneHref}
-                  className="transition-colors hover:text-sky-300"
+                  className="transition-colors hover:text-gold-light"
                 >
                   {CHURCH_INFO.phoneDisplay}
                 </a>
@@ -75,19 +75,19 @@ export default function Footer() {
               href={CHURCH_INFO.mapsSearchUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center text-sm font-medium text-sky-300 underline decoration-teal-400/60 underline-offset-4 transition-colors hover:text-white"
+              className="mt-4 inline-flex items-center text-sm font-medium text-gold-light underline decoration-gold/60 underline-offset-4 transition-colors hover:text-white"
             >
-              Search location on Google Maps
+              Open Google Maps Directions
             </a>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-teal-300">
-              Listed Hours & Media
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-light">
+              Listed Hours & Worship
             </h2>
-            <div className="mt-4 space-y-2.5 text-sm text-slate-200">
+            <div className="mt-4 space-y-2.5 text-sm text-stone-200">
               <div className="flex items-start gap-2.5">
-                <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
+                <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
                 <div className="space-y-1">
                   {CHURCH_INFO.publicListingHours.map((entry) => (
                     <p key={entry.days}>
@@ -95,8 +95,8 @@ export default function Footer() {
                       {entry.hours}
                     </p>
                   ))}
-                  <p className="text-xs text-slate-300">
-                    Public listing hours; please confirm worship timings directly.
+                  <p className="text-xs text-stone-300">
+                    Call {CHURCH_INFO.phoneDisplay} to confirm worship timings.
                   </p>
                 </div>
               </div>
@@ -105,20 +105,18 @@ export default function Footer() {
                   href={FEATURED_VIDEO.watchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-sky-300 underline decoration-teal-400/60 underline-offset-4 transition-colors hover:text-white"
+                  className="text-sm font-medium text-gold-light underline decoration-gold/60 underline-offset-4 transition-colors hover:text-white"
                 >
-                  Watch Worship Service Video on YouTube
+                  Watch Worship Video on YouTube
                 </a>
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-slate-300 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-stone-400 sm:flex-row sm:items-center">
           <p>© 2026 {CHURCH_INFO.name}. All rights reserved.</p>
-          <p>
-            Christurajupuram, Vijayawada · Andhra Pradesh 520008, India
-          </p>
+          <p>Christurajupuram, Vijayawada · Andhra Pradesh 520008, India</p>
         </div>
       </div>
     </footer>
